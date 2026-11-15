@@ -8,11 +8,13 @@
       name="description"
       content="Official developer website for Madhushan Studios. We build high-quality Android applications for cat lovers, professionals, and productivity enthusiasts. Owned by Nimantha Madhushan and Ruwantha Madhushan."
     />
+    <link rel="icon" type="image/png" href="assets/Developer%20icon.png" />
+    <link rel="apple-touch-icon" href="assets/Developer%20icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -52,7 +54,7 @@
       /* HEADER */
       header {
         background-color: var(--white);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
         position: sticky;
         top: 0;
         z-index: 100;
@@ -61,7 +63,7 @@
       .nav-container {
         max-width: 1100px;
         margin: 0 auto;
-        padding: 1rem 20px;
+        padding: 0.9rem 20px;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -69,8 +71,22 @@
 
       .logo {
         font-weight: 700;
-        font-size: 1.5rem;
+        font-size: 1.35rem;
         color: var(--text-dark);
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+      .logo:hover {
+        color: var(--primary-color);
+      }
+      .nav-logo-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        object-fit: cover;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
       }
       .nav-links a {
         margin-left: 20px;
@@ -82,23 +98,147 @@
       }
 
       /* HERO */
-      .hero {
-        background-color: var(--white);
-        padding: 80px 20px;
-        text-align: center;
+      .hero-section {
+        background: linear-gradient(180deg, #edf2f9 0%, #f8f9fa 100%);
+        padding: 30px 20px 45px 20px;
         border-bottom: 1px solid var(--border-color);
       }
 
-      .hero h1 {
-        font-size: 3rem;
-        margin-bottom: 1rem;
-        color: var(--text-dark);
+      .hero-container {
+        max-width: 1100px;
+        margin: 0 auto;
       }
-      .hero p {
-        font-size: 1.2rem;
+
+      .hero-banner-card {
+        width: 100%;
+        max-height: 380px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 16px 40px rgba(13, 37, 74, 0.16);
+        background-color: #0b1528;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .hero-banner-img {
+        width: 100%;
+        height: 380px;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      .developer-profile-card {
+        background: var(--white);
+        margin: -50px 24px 0 24px;
+        padding: 28px 32px;
+        border-radius: 18px;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(226, 232, 240, 0.95);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 28px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .developer-profile-main {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex: 1;
+      }
+
+      .developer-icon-wrapper {
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .developer-icon-img {
+        width: 90px;
+        height: 90px;
+        border-radius: 20px;
+        object-fit: cover;
+        display: block;
+        box-shadow: 0 8px 22px rgba(26, 115, 232, 0.28);
+        border: 3px solid var(--white);
+        background: #0d1b2a;
+      }
+
+      .verified-icon {
+        position: absolute;
+        bottom: -4px;
+        right: -4px;
+        width: 26px;
+        height: 26px;
+        background: #1a73e8;
+        color: #ffffff;
+        border-radius: 50%;
+        border: 2.5px solid #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      }
+
+      .developer-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 4px 11px;
+        border-radius: 999px;
+      }
+
+      .pill-google {
+        background: #e8f0fe;
+        color: #1a73e8;
+      }
+
+      .pill-soft {
+        background: #f1f3f4;
+        color: #5f6368;
+      }
+
+      .developer-studio-title {
+        font-size: 1.85rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        line-height: 1.2;
+        margin-bottom: 6px;
+      }
+
+      .developer-studio-desc {
         color: var(--text-light);
-        max-width: 700px;
-        margin: 0 auto 2rem auto;
+        font-size: 0.96rem;
+        line-height: 1.55;
+        max-width: 620px;
+      }
+
+      .developer-profile-cta {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .developer-profile-cta .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        padding: 11px 22px;
+        font-size: 0.95rem;
       }
 
       .btn {
@@ -146,72 +286,300 @@
       /* TEAM SECTION */
       .team-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
         gap: 30px;
         margin-bottom: 60px;
       }
 
       .team-card {
         background: var(--white);
-        padding: 35px;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-        border: 1px solid #eee;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        overflow: hidden;
+        position: relative;
         display: flex;
-        gap: 25px;
-        align-items: flex-start;
-        transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
+        flex-direction: column;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
       }
 
       .team-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px -10px rgba(26, 115, 232, 0.16), 0 2px 8px rgba(0, 0, 0, 0.04);
+        border-color: rgba(26, 115, 232, 0.35);
+      }
+
+      .team-card-top-accent {
+        height: 5px;
+        background: linear-gradient(90deg, #1a73e8, #00c6ff);
+        width: 100%;
+      }
+
+      .team-card-top-accent.accent-secondary {
+        background: linear-gradient(90deg, #00c6ff, #1a73e8);
+      }
+
+      .team-card-header {
+        padding: 28px 28px 20px 28px;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .team-avatar-wrapper {
+        position: relative;
+        flex-shrink: 0;
       }
 
       .team-avatar {
-        width: 100px;
-        height: 100px;
+        width: 96px;
+        height: 96px;
         border-radius: 50%;
         object-fit: cover;
         display: block;
-        flex-shrink: 0;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        border: 3px solid var(--white);
-        background-color: #e8f0fe;
+        padding: 3px;
+        background: linear-gradient(135deg, #1a73e8, #4285f4);
+        box-shadow: 0 8px 20px rgba(26, 115, 232, 0.22);
+        transition: transform 0.3s ease;
       }
 
-      .team-info h3 {
-        font-size: 1.4rem;
-        margin-bottom: 5px;
-        color: var(--text-dark);
+      .team-card:hover .team-avatar {
+        transform: scale(1.04);
       }
-      .team-info .role {
+
+      .team-status-indicator {
+        position: absolute;
+        bottom: 3px;
+        right: 3px;
+        width: 16px;
+        height: 16px;
+        background-color: #34a853;
+        border: 2.5px solid var(--white);
+        border-radius: 50%;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      .team-header-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .team-name {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 4px;
+        line-height: 1.25;
+      }
+
+      .team-role-badge {
+        display: inline-block;
+        background: rgba(26, 115, 232, 0.08);
         color: var(--primary-color);
         font-weight: 600;
-        font-size: 0.95rem;
-        margin-bottom: 12px;
+        font-size: 0.82rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+        border: 1px solid rgba(26, 115, 232, 0.15);
       }
-      .team-info .detail-item {
+
+      .team-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tag-pill {
+        font-size: 0.74rem;
+        background: #f1f5f9;
+        color: #475569;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-weight: 500;
+      }
+
+      .team-details-list {
+        padding: 18px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex-grow: 1;
+      }
+
+      .detail-item {
         display: flex;
         align-items: center;
-        gap: 8px;
-        color: var(--text-light);
-        font-size: 0.9rem;
-        margin-bottom: 6px;
-        word-break: break-all;
+        gap: 14px;
+        padding: 9px 12px;
+        border-radius: 12px;
+        background: #f8fafc;
+        border: 1px solid #f1f5f9;
+        color: var(--text-dark);
+        text-decoration: none;
+        transition: all 0.2s ease;
       }
-      .team-info .detail-item a {
-        color: var(--text-light);
-        text-decoration: underline;
+
+      .detail-item:not(.static):hover {
+        background: #ffffff;
+        border-color: #cbd5e1;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transform: translateX(3px);
       }
-      .team-info .detail-item a:hover {
-        color: var(--primary-color);
+
+      .detail-item.highlight {
+        background: #eff6ff;
+        border-color: #bfdbfe;
       }
-      .team-info .detail-item .icon {
-        font-size: 1rem;
+
+      .detail-item.highlight:hover {
+        background: #e0f2fe;
+        border-color: #93c5fd;
+        box-shadow: 0 4px 14px rgba(26, 115, 232, 0.12);
+      }
+
+      .detail-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         flex-shrink: 0;
+        background: var(--white);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      }
+
+      .detail-icon.portfolio-icon {
+        background: #1a73e8;
+        color: #ffffff;
+      }
+
+      .detail-icon.linkedin-icon {
+        background: #0a66c2;
+        color: #ffffff;
+      }
+
+      .detail-icon.email-icon {
+        background: #ea4335;
+        color: #ffffff;
+      }
+
+      .detail-icon.phone-icon {
+        background: #34a853;
+        color: #ffffff;
+      }
+
+      .detail-icon.location-icon {
+        background: #fbbc04;
+        color: #202124;
+      }
+
+      .detail-body {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        min-width: 0;
+      }
+
+      .detail-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #64748b;
+        font-weight: 600;
+      }
+
+      .detail-val {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: #1e293b;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .detail-item.highlight .detail-val {
+        color: var(--primary-color);
+        font-weight: 600;
+      }
+
+      .external-arrow {
+        color: #94a3b8;
+        font-size: 0.95rem;
+        font-weight: 600;
+        transition: transform 0.2s ease, color 0.2s ease;
+      }
+
+      .detail-item:hover .external-arrow {
+        color: var(--primary-color);
+        transform: translate(2px, -2px);
+      }
+
+      .team-card-actions {
+        padding: 0 28px 24px 28px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .team-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        padding: 10px 16px;
+      }
+
+      .team-btn-portfolio {
+        flex: 1.5;
+        background: linear-gradient(135deg, #1a73e8, #174ea6);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
+      }
+
+      .team-btn-portfolio:hover {
+        background: linear-gradient(135deg, #174ea6, #153e85);
+        box-shadow: 0 6px 18px rgba(26, 115, 232, 0.35);
+        transform: translateY(-2px);
+        color: #ffffff;
+      }
+
+      .team-btn-linkedin {
+        flex: 1;
+        background: #f8fafc;
+        color: #0a66c2;
+        border: 1px solid #cbd5e1;
+      }
+
+      .team-btn-linkedin:hover {
+        background: #0a66c2;
+        color: #ffffff;
+        border-color: #0a66c2;
+        transform: translateY(-2px);
+      }
+
+      .team-btn-icon {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        background: #f8fafc;
+        color: #475569;
+        border: 1px solid #cbd5e1;
+        flex-shrink: 0;
+      }
+
+      .team-btn-icon:hover {
+        background: #ea4335;
+        color: #ffffff;
+        border-color: #ea4335;
+        transform: translateY(-2px);
       }
 
       /* APPS GRID */
@@ -336,15 +704,36 @@
         font-size: 0.85rem;
       }
 
-      @media (max-width: 768px) {
-        .hero h1 {
-          font-size: 2.2rem;
+      @media (max-width: 900px) {
+        .developer-profile-card {
+          flex-direction: column;
+          align-items: flex-start;
+          margin-top: -35px;
+          margin-left: 10px;
+          margin-right: 10px;
+          padding: 24px;
         }
+        .developer-profile-cta {
+          flex-direction: row;
+          width: 100%;
+        }
+        .developer-profile-cta .btn {
+          flex: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
         .nav-links {
           display: none;
         }
         .nav-container {
           justify-content: center;
+        }
+        .hero-banner-card {
+          max-height: 250px;
+        }
+        .hero-banner-img {
+          height: 250px;
         }
         .apps-grid {
           grid-template-columns: 1fr;
@@ -352,13 +741,74 @@
         .team-grid {
           grid-template-columns: 1fr;
         }
-        .team-card {
+        .team-card-header {
+          flex-direction: column;
+          text-align: center;
+          padding: 24px 20px 16px 20px;
+        }
+        .team-tags {
+          justify-content: center;
+        }
+        .team-details-list {
+          padding: 16px 20px;
+        }
+        .team-card-actions {
+          padding: 0 20px 20px 20px;
+          flex-wrap: wrap;
+        }
+        .team-btn-portfolio {
+          flex: 1 1 100%;
+        }
+        .team-btn-linkedin {
+          flex: 1;
+        }
+      }
+
+      @media (max-width: 500px) {
+        .hero-section {
+          padding: 15px 10px 30px 10px;
+        }
+        .hero-banner-card {
+          border-radius: 14px;
+          max-height: 180px;
+        }
+        .hero-banner-img {
+          height: 180px;
+        }
+        .developer-profile-card {
+          margin-top: -25px;
+          margin-left: 4px;
+          margin-right: 4px;
+          padding: 20px 16px;
+        }
+        .developer-profile-main {
           flex-direction: column;
           align-items: center;
           text-align: center;
+          width: 100%;
+          gap: 15px;
         }
-        .team-info .detail-item {
+        .developer-icon-img {
+          width: 76px;
+          height: 76px;
+        }
+        .developer-studio-title {
+          font-size: 1.5rem;
+        }
+        .developer-tags {
           justify-content: center;
+        }
+        .developer-profile-cta {
+          flex-direction: column;
+        }
+        .team-card-actions {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .team-btn-portfolio,
+        .team-btn-linkedin,
+        .team-btn-icon {
+          width: 100%;
         }
       }
     </style>
@@ -366,22 +816,79 @@
   <body>
     <header>
       <div class="nav-container">
-        <div class="logo">Madhushan Studios</div>
+        <a href="index.html" class="logo">
+          <img
+            src="assets/Developer%20icon.png"
+            alt="Madhushan Studios Icon"
+            class="nav-logo-icon"
+          />
+          <span>Madhushan Studios</span>
+        </a>
         <div class="nav-links">
-          <a href="#team">Team</a>
           <a href="#apps">Apps</a>
+          <a href="#team">Team</a>
           <a href="#contact">Contact</a>
         </div>
       </div>
     </header>
 
-    <section class="hero">
-      <h1>Madhushan Studios</h1>
-      <p>
-        Creating innovative and user-friendly Android applications for cat
-        lovers, professionals, and productivity enthusiasts.
-      </p>
-      <a href="#apps" class="btn">View Our Apps</a>
+    <!-- HERO SECTION WITH OFFICIAL HEADER IMAGE & DEVELOPER ICON -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <!-- Developer Header Banner Image -->
+        <div class="hero-banner-card">
+          <img
+            src="assets/Header%20image.png"
+            alt="Madhushan Studios - Creating high-quality Android apps & games"
+            class="hero-banner-img"
+          />
+        </div>
+
+        <!-- Developer Studio Profile Card -->
+        <div class="developer-profile-card">
+          <div class="developer-profile-main">
+            <div class="developer-icon-wrapper">
+              <img
+                src="assets/Developer%20icon.png"
+                alt="Madhushan Studios Developer Icon"
+                class="developer-icon-img"
+              />
+              <span class="verified-icon" title="Verified Android App Developer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+              </span>
+            </div>
+            <div class="developer-profile-text">
+              <div class="developer-tags">
+                <span class="pill pill-google">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 5px;">
+                    <path d="M3 20.5v-17c0-.83.67-1.5 1.5-1.5.34 0 .66.12.92.32L17.7 12 5.42 21.68c-.26.2-.58.32-.92.32-.83 0-1.5-.67-1.5-1.5z"/>
+                  </svg>
+                  Google Play Developer
+                </span>
+                <span class="pill pill-soft">Android Apps &amp; Games</span>
+                <span class="pill pill-soft">4 Published Apps</span>
+              </div>
+              <h1 class="developer-studio-title">Madhushan Studios</h1>
+              <p class="developer-studio-desc">
+                Creating innovative, reliable, and user-friendly Android applications for cat lovers, professionals, and productivity enthusiasts worldwide.
+              </p>
+            </div>
+          </div>
+
+          <div class="developer-profile-cta">
+            <a href="#apps" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              Explore Our Apps
+            </a>
+            <a href="#team" class="btn btn-outline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              Meet The Developers
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <div class="container">
@@ -393,79 +900,324 @@
             color: var(--text-light);
             margin-bottom: 30px;
             max-width: 800px;
+            font-size: 1.05rem;
           "
         >
-          Madhushan Studios is a family-run independent app development studio.
-          Every app we publish is designed, built, and maintained with care by
-          both of us.
+          Madhushan Studios is a family-run independent app development studio founded and owned by <strong>Nimantha Madhushan</strong> and <strong>Ruwantha Madhushan</strong>. Every app we publish is designed, built, and maintained with passion and care.
         </p>
 
         <div class="team-grid">
           <!-- Nimantha Madhushan -->
           <div class="team-card">
-            <img
-              src="https://media.licdn.com/dms/image/v2/D4D03AQEr4Hx_Opd9Vw/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1691471467073?e=1795046400&v=beta&t=RN5iE9RQsWKu8zmR4qmVhVbd5bnqY6Ylz7SH2QXP5ec"
-              alt="Nimantha Madhushan"
-              class="team-avatar"
-            />
-            <div class="team-info">
-              <h3>Nimantha Madhushan</h3>
-              <div class="role">Co-Owner & Developer</div>
+            <div class="team-card-top-accent"></div>
+            <div class="team-card-header">
+              <div class="team-avatar-wrapper">
+                <img
+                  src="https://media.licdn.com/dms/image/v2/D4D03AQEr4Hx_Opd9Vw/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1691471467073?e=1795046400&v=beta&t=RN5iE9RQsWKu8zmR4qmVhVbd5bnqY6Ylz7SH2QXP5ec"
+                  alt="Nimantha Madhushan"
+                  class="team-avatar"
+                />
+                <span class="team-status-indicator" title="Active Developer"></span>
+              </div>
+              <div class="team-header-info">
+                <h3 class="team-name">Nimantha Madhushan</h3>
+                <div class="team-role-badge">Co-Owner &amp; Lead Developer</div>
+                <div class="team-tags">
+                  <span class="tag-pill">Android Developer</span>
+                  <span class="tag-pill">UI/UX Design</span>
+                  <span class="tag-pill">Studio Co-Owner</span>
+                </div>
+              </div>
+            </div>
 
-              <div class="detail-item">
-                <span class="icon">📧</span>
-                <a href="mailto:01nimantha@gmail.com">01nimantha@gmail.com</a>
+            <div class="team-details-list">
+              <!-- Portfolio Link Item -->
+              <a
+                href="https://01nimantha.github.io/portfolio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="detail-item highlight"
+                title="Visit Nimantha Madhushan's Portfolio"
+              >
+                <div class="detail-icon portfolio-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </div>
+                <div class="detail-body">
+                  <span class="detail-label">Portfolio Website</span>
+                  <span class="detail-val">01nimantha.github.io/portfolio</span>
+                </div>
+                <span class="external-arrow">↗</span>
+              </a>
+
+              <!-- LinkedIn Item -->
+              <a
+                href="https://www.linkedin.com/in/01nimantha/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="detail-item"
+                title="LinkedIn Profile"
+              >
+                <div class="detail-icon linkedin-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </div>
+                <div class="detail-body">
+                  <span class="detail-label">LinkedIn</span>
+                  <span class="detail-val">linkedin.com/in/01nimantha</span>
+                </div>
+                <span class="external-arrow">↗</span>
+              </a>
+
+              <!-- Email Item -->
+              <a
+                href="mailto:01nimantha@gmail.com"
+                class="detail-item"
+                title="Send Email"
+              >
+                <div class="detail-icon email-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div class="detail-body">
+                  <span class="detail-label">Email</span>
+                  <span class="detail-val">01nimantha@gmail.com</span>
+                </div>
+              </a>
+
+              <!-- Phone Item -->
+              <a
+                href="tel:+94762637657"
+                class="detail-item"
+                title="Call"
+              >
+                <div class="detail-icon phone-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div class="detail-body">
+                  <span class="detail-label">Phone</span>
+                  <span class="detail-val">+94 76 263 7657</span>
+                </div>
+              </a>
+
+              <!-- Location Item -->
+              <div class="detail-item static">
+                <div class="detail-icon location-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="detail-body">
+                  <span class="detail-label">Location</span>
+                  <span class="detail-val">Horana, Sri Lanka</span>
+                </div>
               </div>
-              <div class="detail-item">
-                <span class="icon">📞</span>
-                <span>+94 76 263 7657</span>
-              </div>
-              <div class="detail-item">
-                <span class="icon">📍</span>
-                <span>Horana, Sri Lanka</span>
-              </div>
-              <div class="detail-item">
-                <span class="icon">💼</span>
-                <a
-                  href="https://www.linkedin.com/in/01nimantha/"
-                  target="_blank"
-                  >LinkedIn Profile</a
-                >
-              </div>
+            </div>
+
+            <!-- Action Buttons Row -->
+            <div class="team-card-actions">
+              <a
+                href="https://01nimantha.github.io/portfolio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="team-btn team-btn-portfolio"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                View Portfolio
+                <span style="font-size: 0.9em; margin-left: 2px;">↗</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/01nimantha/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="team-btn team-btn-linkedin"
+                title="LinkedIn"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                LinkedIn
+              </a>
+              <a
+                href="mailto:01nimantha@gmail.com"
+                class="team-btn team-btn-icon"
+                title="Send Email"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </a>
             </div>
           </div>
 
           <!-- Ruwantha Madhushan -->
           <div class="team-card">
-            <img
-              src="https://media.licdn.com/dms/image/v2/D5603AQFLfYbsXkGzag/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1727184965083?e=1795046400&v=beta&t=B9Hm7xKeOO7UqPISAWyoBH9XTa1VACvbHJP_eIlr4X0"
-              alt="Ruwantha Madhushan"
-              class="team-avatar"
-            />
-            <div class="team-info">
-              <h3>Ruwantha Madhushan</h3>
-              <div class="role">Co-Owner & Developer</div>
+            <div class="team-card-top-accent accent-secondary"></div>
+            <div class="team-card-header">
+              <div class="team-avatar-wrapper">
+                <img
+                  src="https://media.licdn.com/dms/image/v2/D5603AQFLfYbsXkGzag/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1727184965083?e=1795046400&v=beta&t=B9Hm7xKeOO7UqPISAWyoBH9XTa1VACvbHJP_eIlr4X0"
+                  alt="Ruwantha Madhushan"
+                  class="team-avatar"
+                />
+                <span class="team-status-indicator" title="Active Developer"></span>
+              </div>
+              <div class="team-header-info">
+                <h3 class="team-name">Ruwantha Madhushan</h3>
+                <div class="team-role-badge">Co-Owner &amp; Lead Developer</div>
+                <div class="team-tags">
+                  <span class="tag-pill">Android Developer</span>
+                  <span class="tag-pill">App Architecture</span>
+                  <span class="tag-pill">Studio Co-Owner</span>
+                </div>
+              </div>
+            </div>
 
-              <div class="detail-item">
-                <span class="icon">📧</span>
-                <a href="mailto:01ruwantha@gmail.com">01ruwantha@gmail.com</a>
+            <div class="team-details-list">
+              <!-- Portfolio Link Item -->
+              <a
+                href="https://01ruwantha.github.io/portfolio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="detail-item highlight"
+                title="Visit Ruwantha Madhushan's Portfolio"
+              >
+                <div class="detail-icon portfolio-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </div>
+                <div class="detail-body">
+                  <span class="detail-label">Portfolio Website</span>
+                  <span class="detail-val">01ruwantha.github.io/portfolio</span>
+                </div>
+                <span class="external-arrow">↗</span>
+              </a>
+
+              <!-- LinkedIn Item -->
+              <a
+                href="https://www.linkedin.com/in/01ruwantha/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="detail-item"
+                title="LinkedIn Profile"
+              >
+                <div class="detail-icon linkedin-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </div>
+                <div class="detail-body">
+                  <span class="detail-label">LinkedIn</span>
+                  <span class="detail-val">linkedin.com/in/01ruwantha</span>
+                </div>
+                <span class="external-arrow">↗</span>
+              </a>
+
+              <!-- Email Item -->
+              <a
+                href="mailto:01ruwantha@gmail.com"
+                class="detail-item"
+                title="Send Email"
+              >
+                <div class="detail-icon email-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div class="detail-body">
+                  <span class="detail-label">Email</span>
+                  <span class="detail-val">01ruwantha@gmail.com</span>
+                </div>
+              </a>
+
+              <!-- Phone Item -->
+              <a
+                href="tel:+94760018969"
+                class="detail-item"
+                title="Call"
+              >
+                <div class="detail-icon phone-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div class="detail-body">
+                  <span class="detail-label">Phone</span>
+                  <span class="detail-val">+94 76 001 8969</span>
+                </div>
+              </a>
+
+              <!-- Location Item -->
+              <div class="detail-item static">
+                <div class="detail-icon location-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="detail-body">
+                  <span class="detail-label">Location</span>
+                  <span class="detail-val">Horana, Sri Lanka</span>
+                </div>
               </div>
-              <div class="detail-item">
-                <span class="icon">📞</span>
-                <span>+94 76 001 8969</span>
-              </div>
-              <div class="detail-item">
-                <span class="icon">📍</span>
-                <span>Horana, Sri Lanka</span>
-              </div>
-              <div class="detail-item">
-                <span class="icon">💼</span>
-                <a
-                  href="https://www.linkedin.com/in/01ruwantha/"
-                  target="_blank"
-                  >LinkedIn Profile</a
-                >
-              </div>
+            </div>
+
+            <!-- Action Buttons Row -->
+            <div class="team-card-actions">
+              <a
+                href="https://01ruwantha.github.io/portfolio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="team-btn team-btn-portfolio"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                View Portfolio
+                <span style="font-size: 0.9em; margin-left: 2px;">↗</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/01ruwantha/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="team-btn team-btn-linkedin"
+                title="LinkedIn"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                LinkedIn
+              </a>
+              <a
+                href="mailto:01ruwantha@gmail.com"
+                class="team-btn team-btn-icon"
+                title="Send Email"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </a>
             </div>
           </div>
         </div>

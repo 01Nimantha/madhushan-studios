@@ -11,7 +11,8 @@
       content="Terms of Service for mobile applications developed by Madhushan Studios."
     />
 
-    <link rel="icon" type="image/png" href="assets/Developer%20icon.png" />
+    <link rel="icon" type="image/png" href="assets/Developer_icon.png" />
+    <link rel="apple-touch-icon" href="assets/Developer_icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -79,19 +80,26 @@
       }
 
       .logo {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
         font-weight: 700;
         font-size: 1.35rem;
         color: var(--text-dark);
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
       }
 
-      .logo img {
+      .logo:hover {
+        color: var(--primary-color);
+      }
+
+      .nav-logo-icon {
         width: 36px;
         height: 36px;
         border-radius: 9px;
         object-fit: cover;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        flex-shrink: 0;
       }
 
       .nav-links {
@@ -257,11 +265,16 @@
   </head>
 
   <body>
+    <!-- HEADER -->
     <header>
       <div class="nav-container">
         <a href="index.html" class="logo">
-          <img src="assets/Developer%20icon.png" alt="Madhushan Studios Logo" />
-          Madhushan Studios
+          <img
+            src="assets/Developer_icon.png"
+            alt="Madhushan Studios Icon"
+            class="nav-logo-icon"
+          />
+          <span>Madhushan Studios</span>
         </a>
 
         <nav class="nav-links">
@@ -281,6 +294,7 @@
         <p class="updated">Last updated: December 19, 2026</p>
       </div>
 
+      <!-- INTRODUCTION -->
       <section class="card">
         <h2>Introduction</h2>
 
@@ -313,6 +327,7 @@
         </div>
       </section>
 
+      <!-- GENERAL TERMS -->
       <section class="card" id="general-terms">
         <h2>General Terms and Conditions</h2>
 
@@ -482,7 +497,6 @@
       </section>
 
       <!-- CALCULATOR -->
-
       <section class="card" id="calculator">
         <h2>Calculator - Terms of Service</h2>
 
@@ -533,7 +547,6 @@
       </section>
 
       <!-- CAT TAP HUNT -->
-
       <section class="card" id="cat-tap-hunt">
         <h2>Cat Tap Hunt: Kitty Game - Terms of Service</h2>
 
@@ -604,7 +617,6 @@
       </section>
 
       <!-- TODO LIST -->
-
       <section class="card" id="todo-list">
         <h2>Todo List - Terms of Service</h2>
 
@@ -655,7 +667,6 @@
       </section>
 
       <!-- VRNT ENGINEERS -->
-
       <section class="card" id="vrnt-engineers">
         <h2>VRNT Engineers - Terms of Service</h2>
 
@@ -731,7 +742,6 @@
       </section>
 
       <!-- CONTACT -->
-
       <section class="card" id="contact">
         <h2>Contact Us</h2>
 
@@ -761,6 +771,7 @@
       </section>
     </main>
 
+    <!-- FOOTER -->
     <footer>
       <p>&copy; 2026 Madhushan Studios. All rights reserved.</p>
 

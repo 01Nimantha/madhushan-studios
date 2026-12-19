@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Terms of Service - Madhushan Studios</title>
+
+    <meta
+      name="description"
+      content="Terms of Service for mobile applications developed by Madhushan Studios."
+    />
+
+    <link rel="icon" type="image/png" href="assets/Developer%20icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-color: #1a73e8;
+        --primary-dark: #174ea6;
+        --text-dark: #202124;
+        --text-light: #5f6368;
+        --bg-light: #f8f9fa;
+        --white: #ffffff;
+        --border-color: #e0e0e0;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        line-height: 1.75;
+        color: var(--text-dark);
+        background-color: var(--bg-light);
+      }
+
+      a {
+        text-decoration: none;
+        color: var(--primary-color);
+        overflow-wrap: anywhere;
+      }
+
+      a:hover {
+        color: var(--primary-dark);
+      }
+
+      header {
+        background: var(--white);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 16px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.35rem;
+        color: var(--text-dark);
+      }
+
+      .logo img {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        object-fit: cover;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 20px;
+      }
+
+      .nav-links a {
+        color: var(--text-light);
+        font-weight: 500;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 24px;
+        font-weight: 500;
+      }
+
+      .page-heading {
+        margin-bottom: 28px;
+      }
+
+      .page-heading h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+      }
+
+      .page-heading p {
+        color: var(--text-light);
+      }
+
+      .card {
+        background: var(--white);
+        padding: 32px;
+        border-radius: 14px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        margin-bottom: 24px;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+        border-left: 4px solid var(--primary-color);
+        padding-left: 12px;
+      }
+
+      h3 {
+        font-size: 1.1rem;
+        margin-top: 24px;
+        margin-bottom: 10px;
+      }
+
+      p {
+        color: var(--text-light);
+        margin-bottom: 12px;
+      }
+
+      ul {
+        padding-left: 24px;
+        color: var(--text-light);
+        margin-bottom: 16px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      .app-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .app-link {
+        display: block;
+        background: #e8f0fe;
+        padding: 14px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      .app-link:hover {
+        background: #d2e3fc;
+      }
+
+      .privacy-box {
+        margin-top: 20px;
+        padding: 16px;
+        background: #f1f3f4;
+        border-radius: 8px;
+      }
+
+      .privacy-box p {
+        margin-bottom: 0;
+      }
+
+      .updated {
+        font-size: 0.9rem;
+        color: var(--text-light);
+      }
+
+      footer {
+        background: #202124;
+        color: #9aa0a6;
+        text-align: center;
+        padding: 35px 20px;
+        margin-top: 30px;
+        font-size: 0.9rem;
+      }
+
+      footer p {
+        color: #9aa0a6;
+      }
+
+      footer a {
+        color: #9aa0a6;
+        margin: 0 10px;
+      }
+
+      footer a:hover {
+        color: var(--white);
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 25px 16px;
+        }
+
+        .page-heading h1 {
+          font-size: 1.7rem;
+        }
+
+        .card {
+          padding: 22px 18px;
+        }
+
+        .app-links {
+          grid-template-columns: 1fr;
+        }
+
+        .logo {
+          font-size: 1.15rem;
+        }
+
+        .nav-links {
+          gap: 14px;
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="nav-container">
+        <a href="index.html" class="logo">
+          <img src="assets/Developer%20icon.png" alt="Madhushan Studios Logo" />
+          Madhushan Studios
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html#team">Team</a>
+          <a href="index.html#apps">Apps</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <a href="index.html" class="back-link"> &larr; Back to Home </a>
+
+      <div class="page-heading">
+        <h1>Terms of Service</h1>
+        <p>Mobile applications developed by Madhushan Studios</p>
+        <p class="updated">Last updated: December 19, 2026</p>
+      </div>
+
+      <section class="card">
+        <h2>Introduction</h2>
+
+        <p>
+          These Terms of Service govern the use of the mobile applications
+          published by Madhushan Studios and identified on this page.
+        </p>
+
+        <p>
+          By downloading, accessing or using an applicable application, you
+          agree to these terms, subject to your rights under applicable law. If
+          you do not agree, please discontinue using the application.
+        </p>
+
+        <p>
+          The general terms below apply to each listed application, together
+          with its specific terms.
+        </p>
+
+        <div class="app-links">
+          <a href="#calculator" class="app-link"> Calculator </a>
+
+          <a href="#cat-tap-hunt" class="app-link">
+            Cat Tap Hunt: Kitty Game
+          </a>
+
+          <a href="#todo-list" class="app-link"> Todo List </a>
+
+          <a href="#vrnt-engineers" class="app-link"> VRNT Engineers </a>
+        </div>
+      </section>
+
+      <section class="card" id="general-terms">
+        <h2>General Terms and Conditions</h2>
+
+        <h3>1. Application Usage</h3>
+
+        <p>
+          You are permitted to use our applications for their intended purposes
+          in accordance with these terms and applicable laws.
+        </p>
+
+        <p>You must not:</p>
+
+        <ul>
+          <li>Use the applications for unlawful activities.</li>
+          <li>Interfere with the security or operation of the applications.</li>
+          <li>Attempt unauthorized access to accounts or systems.</li>
+          <li>
+            Distribute unauthorized or malicious versions of the applications.
+          </li>
+          <li>
+            Infringe the intellectual property or privacy rights of others.
+          </li>
+        </ul>
+
+        <h3>2. Intellectual Property</h3>
+
+        <p>
+          The application software, branding, logos, designs and original
+          content are owned by Madhushan Studios or their respective rights
+          holders.
+        </p>
+
+        <p>
+          These terms do not transfer ownership of any intellectual property to
+          users. Nothing in these terms restricts rights granted by applicable
+          law or third-party software licenses.
+        </p>
+
+        <h3>3. Advertisements and Third-Party Services</h3>
+
+        <p>
+          Some of our applications may display advertisements through
+          third-party advertising services, including Google AdMob, where
+          implemented.
+        </p>
+
+        <p>
+          Applications may also contain links to or integrations with
+          third-party services. These services may be governed by their own
+          terms and privacy policies.
+        </p>
+
+        <ul>
+          <li>
+            <a
+              href="https://policies.google.com/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Terms of Service
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Privacy Policy
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://support.google.com/admob/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google AdMob
+            </a>
+          </li>
+        </ul>
+
+        <h3>4. Privacy and User Data</h3>
+
+        <p>
+          Information about how each application handles user data, permissions
+          and third-party services is provided in its respective Privacy Policy.
+        </p>
+
+        <p>
+          Users should review the applicable Privacy Policy before using the
+          application.
+        </p>
+
+        <h3>5. Data Storage and Backups</h3>
+
+        <p>
+          Depending on the application, information may be stored locally on
+          your device or through supported online services.
+        </p>
+
+        <p>
+          Users should maintain appropriate backups of important information.
+          Uninstalling an application, clearing its data or changing devices may
+          result in the loss of locally stored information.
+        </p>
+
+        <h3>6. Application Availability and Updates</h3>
+
+        <p>
+          We may release updates to improve functionality, security,
+          compatibility and performance.
+        </p>
+
+        <p>
+          Features may change over time. We will comply with applicable legal
+          obligations concerning application availability, updates and consumer
+          rights.
+        </p>
+
+        <h3>7. Accuracy and Reliability</h3>
+
+        <p>
+          We aim to provide reliable applications, but software may occasionally
+          contain errors or experience interruptions.
+        </p>
+
+        <p>
+          Users should independently verify important results before relying on
+          them for significant decisions.
+        </p>
+
+        <h3>8. Limitation of Liability</h3>
+
+        <p>
+          To the extent permitted by applicable law, Madhushan Studios is not
+          responsible for losses caused by unauthorized use, misuse or
+          circumstances outside its reasonable control.
+        </p>
+
+        <p>
+          Nothing in these terms excludes or limits liability where doing so
+          would be unlawful, or removes any mandatory consumer protection
+          rights, statutory guarantees or remedies available to users.
+        </p>
+
+        <h3>9. Changes to These Terms</h3>
+
+        <p>
+          We may update these Terms of Service to reflect application changes or
+          legal requirements.
+        </p>
+
+        <p>
+          Updated terms will be published on this page. Where required by law,
+          users will receive appropriate notice of material changes.
+        </p>
+
+        <h3>10. Applicable Law and Consumer Rights</h3>
+
+        <p>
+          These terms are subject to applicable laws. Users retain all mandatory
+          consumer protection rights available in their country of residence.
+        </p>
+      </section>
+
+      <!-- CALCULATOR -->
+
+      <section class="card" id="calculator">
+        <h2>Calculator - Terms of Service</h2>
+
+        <p>
+          These app-specific terms apply to Calculator, package name
+          com.ceynext.calculator_app, together with the general terms above.
+        </p>
+
+        <h3>Purpose of the Application</h3>
+
+        <p>
+          Calculator provides basic and scientific calculation functionality and
+          calculation history for general productivity purposes.
+        </p>
+
+        <h3>Calculation Accuracy</h3>
+
+        <p>
+          Calculation results should be independently verified before being used
+          for important financial, engineering, medical, legal or
+          safety-critical decisions.
+        </p>
+
+        <p>
+          The application is not a substitute for qualified professional advice.
+        </p>
+
+        <h3>Calculation History</h3>
+
+        <p>
+          Calculation history may be stored locally on your device. Clearing
+          application data or uninstalling the application may remove saved
+          history.
+        </p>
+
+        <div class="privacy-box">
+          <p>
+            <strong>Privacy Policy:</strong>
+            <a
+              href="https://01ruwantha.github.io/calculator-privacy-policy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Privacy Policy
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <!-- CAT TAP HUNT -->
+
+      <section class="card" id="cat-tap-hunt">
+        <h2>Cat Tap Hunt: Kitty Game - Terms of Service</h2>
+
+        <p>
+          These app-specific terms apply to Cat Tap Hunt: Kitty Game, package
+          name com.vrnt.cat_tap_hunt_kitty_game, together with the general terms
+          above.
+        </p>
+
+        <h3>Purpose of the Application</h3>
+
+        <p>
+          Cat Tap Hunt is an entertainment application designed to provide
+          interactive hunting simulation gameplay for cats.
+        </p>
+
+        <h3>Pet Safety and Supervision</h3>
+
+        <ul>
+          <li>Always supervise your pet during gameplay.</li>
+          <li>Place your device on a stable and safe surface.</li>
+          <li>Use suitable device and screen protection.</li>
+          <li>Stop gameplay if your pet shows signs of distress.</li>
+          <li>Keep gameplay sessions appropriate for your pet.</li>
+        </ul>
+
+        <p>
+          The application is intended for entertainment and is not a substitute
+          for veterinary care, physical exercise or professional animal behavior
+          advice.
+        </p>
+
+        <h3>Camera, Microphone and Video Recording</h3>
+
+        <p>
+          The application includes optional video recording functionality that
+          may require camera, microphone and storage permissions.
+        </p>
+
+        <p>
+          Users must respect the privacy of other individuals and obtain any
+          legally required consent before recording or sharing videos.
+        </p>
+
+        <h3>Video Storage and Sharing</h3>
+
+        <p>
+          Users are responsible for managing, backing up and sharing their
+          recordings. Automatic deletion settings may remove older recordings.
+        </p>
+
+        <p>
+          Review your recording settings before enabling automatic deletion.
+        </p>
+
+        <div class="privacy-box">
+          <p>
+            <strong>Privacy Policy:</strong>
+            <a
+              href="https://01nimantha.github.io/Cat-Tap-Hunt-Kitty-Game-Privacy-Policy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Privacy Policy
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <!-- TODO LIST -->
+
+      <section class="card" id="todo-list">
+        <h2>Todo List - Terms of Service</h2>
+
+        <p>
+          These app-specific terms apply to Todo List, package name
+          com.todolist.todo_list, together with the general terms above.
+        </p>
+
+        <h3>Purpose of the Application</h3>
+
+        <p>
+          Todo List is a productivity application that helps users create,
+          organize, manage and complete tasks.
+        </p>
+
+        <h3>Tasks and Reminders</h3>
+
+        <p>
+          Reminder delivery may depend on device settings, notification
+          permissions, operating system behavior and battery optimization
+          settings.
+        </p>
+
+        <p>
+          Users should not rely exclusively on the application for emergency,
+          medical or other safety-critical reminders.
+        </p>
+
+        <h3>User Content</h3>
+
+        <p>
+          Users retain their rights to the task information they create and are
+          responsible for managing and backing up important information.
+        </p>
+
+        <div class="privacy-box">
+          <p>
+            <strong>Privacy Policy:</strong>
+            <a
+              href="https://01nimantha.github.io/Todo-List-Privacy-Policy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Privacy Policy
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <!-- VRNT ENGINEERS -->
+
+      <section class="card" id="vrnt-engineers">
+        <h2>VRNT Engineers - Terms of Service</h2>
+
+        <p>
+          These app-specific terms apply to VRNT Engineers, package name
+          com.vrnt.engineers, together with the general terms above.
+        </p>
+
+        <h3>Purpose of the Application</h3>
+
+        <p>
+          VRNT Engineers provides invoicing, estimation, project organization
+          and related productivity tools for construction professionals and
+          businesses.
+        </p>
+
+        <h3>Invoices and Estimates</h3>
+
+        <p>
+          Users are responsible for verifying the accuracy of entered prices,
+          quantities, materials, labor costs, bank details and generated
+          documents.
+        </p>
+
+        <p>
+          Users must ensure that invoices and estimates comply with applicable
+          financial, tax, contractual and business requirements.
+        </p>
+
+        <h3>Professional Responsibility</h3>
+
+        <p>
+          The application is a productivity tool and does not replace qualified
+          engineering, accounting, financial or legal advice.
+        </p>
+
+        <h3>Account Security</h3>
+
+        <p>
+          Users are responsible for protecting their account credentials and
+          preventing unauthorized access to their accounts.
+        </p>
+
+        <h3>Business Data and Documents</h3>
+
+        <p>
+          Users retain their rights to the business information and documents
+          they create using the application.
+        </p>
+
+        <p>
+          Users must have the necessary rights and permissions to enter, process
+          and share client or third-party information.
+        </p>
+
+        <p>
+          Important invoices, estimates and business records should be backed up
+          independently.
+        </p>
+
+        <div class="privacy-box">
+          <p>
+            <strong>Privacy Policy:</strong>
+            <a
+              href="https://01nimantha.github.io/VRNT-Engineers-Privacy-Policy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Privacy Policy
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+
+      <section class="card" id="contact">
+        <h2>Contact Us</h2>
+
+        <p>
+          If you have questions, concerns or requests regarding these Terms of
+          Service or our applications, please contact us.
+        </p>
+
+        <p><strong>Developer:</strong> Madhushan Studios</p>
+
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:01nimantha@gmail.com"> 01nimantha@gmail.com </a>
+        </p>
+
+        <p>
+          <strong>Alternative Email:</strong>
+          <a href="mailto:01ruwantha@gmail.com"> 01ruwantha@gmail.com </a>
+        </p>
+
+        <p>
+          <strong>Website:</strong>
+          <a href="https://01nimantha.github.io/madhushan-studios/">
+            Madhushan Studios
+          </a>
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Madhushan Studios. All rights reserved.</p>
+
+      <div>
+        <a href="index.html">Home</a>
+        <a href="index.html#apps">Apps</a>
+        <a href="#contact">Contact</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,279 +1,406 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Todo List - Madhushan Studios</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        :root {
-            --primary-color: #1a73e8;
-            --primary-dark: #174ea6;
-            --text-dark: #202124;
-            --text-light: #5f6368;
-            --bg-light: #f8f9fa;
-            --white: #ffffff;
-            --border-color: #e0e0e0;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background-color: var(--bg-light);
-        }
-        a { text-decoration: none; color: var(--primary-color); transition: color 0.3s ease; }
-        a:hover { color: var(--primary-dark); }
-        header {
-            background-color: var(--white);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .nav-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 1rem 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo { font-weight: 700; font-size: 1.5rem; color: var(--text-dark); }
-        .nav-links a { margin-left: 20px; color: var(--text-light); font-weight: 500; }
-        .nav-links a:hover { color: var(--primary-color); }
-        .btn {
-            display: inline-block;
-            background-color: var(--primary-color);
-            color: var(--white);
-            padding: 12px 24px;
-            border-radius: 6px;
-            font-weight: 600;
-            transition: background 0.3s ease;
-            border: none;
-            cursor: pointer;
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-        }
-        .btn:hover { background-color: var(--primary-dark); color: var(--white); }
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid var(--primary-color);
-            color: var(--primary-color);
-        }
-        .btn-outline:hover { background-color: var(--primary-color); color: var(--white); }
-        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
-        .back-link { display: inline-block; margin-bottom: 25px; font-weight: 500; }
-        .app-header {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-        .app-icon-large {
-            width: 100px;
-            height: 100px;
-            border-radius: 22px;
-            object-fit: cover;
-            display: block;
-            flex-shrink: 0;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-            border: 1px solid var(--border-color);
-            background-color: #e8f0fe;
-        }
-        .app-title h1 { font-size: 2rem; margin-bottom: 8px; }
-        .app-title p { color: var(--text-light); font-size: 1.05rem; }
-        .action-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin: 25px 0 35px; }
+      :root {
+        --primary-color: #1a73e8;
+        --primary-dark: #174ea6;
+        --text-dark: #202124;
+        --text-light: #5f6368;
+        --bg-light: #f8f9fa;
+        --white: #ffffff;
+        --border-color: #e0e0e0;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--bg-light);
+      }
+      a {
+        text-decoration: none;
+        color: var(--primary-color);
+        transition: color 0.3s ease;
+      }
+      a:hover {
+        color: var(--primary-dark);
+      }
+      header {
+        background-color: var(--white);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .nav-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1rem 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--text-dark);
+      }
+      .nav-links a {
+        margin-left: 20px;
+        color: var(--text-light);
+        font-weight: 500;
+      }
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+      .btn {
+        display: inline-block;
+        background-color: var(--primary-color);
+        color: var(--white);
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: background 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        font-size: 1rem;
+      }
+      .btn:hover {
+        background-color: var(--primary-dark);
+        color: var(--white);
+      }
+      .btn-outline {
+        background-color: transparent;
+        border: 2px solid var(--primary-color);
+        color: var(--primary-color);
+      }
+      .btn-outline:hover {
+        background-color: var(--primary-color);
+        color: var(--white);
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 25px;
+        font-weight: 500;
+      }
+      .app-header {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+      }
+      .app-icon-large {
+        width: 100px;
+        height: 100px;
+        border-radius: 22px;
+        object-fit: cover;
+        display: block;
+        flex-shrink: 0;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        border: 1px solid var(--border-color);
+        background-color: #e8f0fe;
+      }
+      .app-title h1 {
+        font-size: 2rem;
+        margin-bottom: 8px;
+      }
+      .app-title p {
+        color: var(--text-light);
+        font-size: 1.05rem;
+      }
+      .action-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 25px 0 35px;
+      }
 
-        /* SCREENSHOTS */
-        .screenshots-section {
-            margin: 30px 0 35px;
+      /* SCREENSHOTS */
+      .screenshots-section {
+        margin: 30px 0 35px;
+      }
+      .section-subtitle {
+        font-size: 1.35rem;
+        margin-bottom: 16px;
+        color: var(--text-dark);
+        font-weight: 600;
+      }
+      .screenshots-scroll {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        padding: 6px 2px 18px 2px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .screenshots-scroll::-webkit-scrollbar {
+        height: 8px;
+      }
+      .screenshots-scroll::-webkit-scrollbar-track {
+        background: #eef1f5;
+        border-radius: 4px;
+      }
+      .screenshots-scroll::-webkit-scrollbar-thumb {
+        background: #c2c8d0;
+        border-radius: 4px;
+      }
+      .screenshots-scroll::-webkit-scrollbar-thumb:hover {
+        background: #9aa0a6;
+      }
+      .screenshot-card {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--border-color);
+        background: #f8f9fa;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .screenshot-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+      }
+      .screenshot-card img {
+        display: block;
+        height: 420px;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+      }
+      .detail-content {
+        background: var(--white);
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        border: 1px solid #eee;
+        line-height: 1.75;
+        color: var(--text-light);
+      }
+      .detail-content strong {
+        color: var(--text-dark);
+      }
+      .detail-content h3 {
+        color: var(--text-dark);
+        margin: 28px 0 12px;
+        font-size: 1.25rem;
+      }
+      .detail-content h3:first-child {
+        margin-top: 0;
+      }
+      .privacy-box {
+        margin-top: 30px;
+        padding: 18px;
+        background: #f1f3f4;
+        border-radius: 8px;
+        font-size: 0.95rem;
+      }
+      footer {
+        background-color: #202124;
+        color: #9aa0a6;
+        text-align: center;
+        padding: 40px 20px;
+        font-size: 0.9rem;
+        margin-top: 60px;
+      }
+      footer a {
+        color: #9aa0a6;
+        margin: 0 10px;
+      }
+      footer a:hover {
+        color: var(--white);
+      }
+      @media (max-width: 600px) {
+        .app-header {
+          flex-direction: column;
+          align-items: flex-start;
         }
-        .section-subtitle {
-            font-size: 1.35rem;
-            margin-bottom: 16px;
-            color: var(--text-dark);
-            font-weight: 600;
-        }
-        .screenshots-scroll {
-            display: flex;
-            gap: 16px;
-            overflow-x: auto;
-            padding: 6px 2px 18px 2px;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-        }
-        .screenshots-scroll::-webkit-scrollbar {
-            height: 8px;
-        }
-        .screenshots-scroll::-webkit-scrollbar-track {
-            background: #eef1f5;
-            border-radius: 4px;
-        }
-        .screenshots-scroll::-webkit-scrollbar-thumb {
-            background: #c2c8d0;
-            border-radius: 4px;
-        }
-        .screenshots-scroll::-webkit-scrollbar-thumb:hover {
-            background: #9aa0a6;
-        }
-        .screenshot-card {
-            flex: 0 0 auto;
-            scroll-snap-align: start;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            border: 1px solid var(--border-color);
-            background: #f8f9fa;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .screenshot-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
-        }
-        .screenshot-card img {
-            display: block;
-            height: 420px;
-            width: auto;
-            max-width: 100%;
-            object-fit: contain;
+        .app-title h1 {
+          font-size: 1.6rem;
         }
         .detail-content {
-            background: var(--white);
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-            border: 1px solid #eee;
-            line-height: 1.75;
-            color: var(--text-light);
+          padding: 25px 20px;
         }
-        .detail-content strong { color: var(--text-dark); }
-        .detail-content h3 {
-            color: var(--text-dark);
-            margin: 28px 0 12px;
-            font-size: 1.25rem;
+        .screenshot-card img {
+          height: 320px;
         }
-        .detail-content h3:first-child { margin-top: 0; }
-        .privacy-box {
-            margin-top: 30px;
-            padding: 18px;
-            background: #f1f3f4;
-            border-radius: 8px;
-            font-size: 0.95rem;
-        }
-        footer {
-            background-color: #202124;
-            color: #9aa0a6;
-            text-align: center;
-            padding: 40px 20px;
-            font-size: 0.9rem;
-            margin-top: 60px;
-        }
-        footer a { color: #9aa0a6; margin: 0 10px; }
-        footer a:hover { color: var(--white); }
-        @media (max-width: 600px) {
-            .app-header { flex-direction: column; align-items: flex-start; }
-            .app-title h1 { font-size: 1.6rem; }
-            .detail-content { padding: 25px 20px; }
-            .screenshot-card img { height: 320px; }
-        }
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo">Madhushan Studios</a>
-            <div class="nav-links">
-                <a href="index.html#team">Team</a>
-                <a href="index.html#apps">Apps</a>
-                <a href="index.html#contact">Contact</a>
-            </div>
+      <div class="nav-container">
+        <a href="index.html" class="logo">Madhushan Studios</a>
+        <div class="nav-links">
+          <a href="index.html#team">Team</a>
+          <a href="index.html#apps">Apps</a>
+          <a href="index.html#contact">Contact</a>
         </div>
+      </div>
     </header>
 
     <div class="container">
-        <a href="index.html#apps" class="back-link">← Back to Apps</a>
+      <a href="index.html#apps" class="back-link">← Back to Apps</a>
 
-        <div class="app-header">
-            <img src="https://play-lh.googleusercontent.com/VMR6_UUwS9ABCM4vSwOJ-vAzoeyW_CvWBXtwa_FwvtP8-VIpZjMp_d6HTRlzdtipg4bOJ2V2gnKrwXPkAV-R=w480-h960-rw" alt="Todo List Icon" class="app-icon-large">
-            <div class="app-title">
-                <h1>Todo List</h1>
-                <p>Smart To-Do List & Task Reminder App.</p>
-            </div>
+      <div class="app-header">
+        <img
+          src="https://play-lh.googleusercontent.com/VMR6_UUwS9ABCM4vSwOJ-vAzoeyW_CvWBXtwa_FwvtP8-VIpZjMp_d6HTRlzdtipg4bOJ2V2gnKrwXPkAV-R=w480-h960-rw"
+          alt="Todo List Icon"
+          class="app-icon-large"
+        />
+        <div class="app-title">
+          <h1>Todo List</h1>
+          <p>Smart To-Do List & Task Reminder App.</p>
         </div>
+      </div>
 
-        <div class="action-buttons">
-            <a href="https://play.google.com/store/apps/details?id=com.todolist.todo_list" target="_blank" class="btn">Get on Google Play</a>
-            <a href="https://01nimantha.github.io/Todo-List-Privacy-Policy/" target="_blank" class="btn btn-outline">Privacy Policy</a>
+      <div class="action-buttons">
+        <a
+          href="https://play.google.com/store/apps/details?id=com.todolist.todo_list"
+          target="_blank"
+          class="btn"
+          >Get on Google Play</a
+        >
+        <a
+          href="https://01nimantha.github.io/Todo-List-Privacy-Policy/"
+          target="_blank"
+          class="btn btn-outline"
+          >Privacy Policy</a
+        >
+        <a href="terms.html#todo-list" class="btn btn-outline"
+          >Terms of Service</a
+        >
+      </div>
+
+      <!-- APP SCREENSHOTS -->
+      <div class="screenshots-section">
+        <h2 class="section-subtitle">App Screenshots</h2>
+        <div class="screenshots-scroll">
+          <div class="screenshot-card">
+            <img
+              src="https://play-lh.googleusercontent.com/Dqam4Aj3TsJwu9ZmCpj4t_vjuIlij7LDOk5MQe48e-eTammOBAjsob4ZMB3ijBY_QqgEsCHfS9KHWn-4ZT9SOw=w1052-h592-rw"
+              alt="Todo List Screenshot 1"
+              loading="lazy"
+            />
+          </div>
+          <div class="screenshot-card">
+            <img
+              src="https://play-lh.googleusercontent.com/oUi5XGZ8Znta-dDSoqlbz6L9IMTXV_db4cPp0CzZ4wFTxGuHUWfhiXHNMDqREKV4SteZcjNVqPsPFGC1gocwXA=w1052-h592-rw"
+              alt="Todo List Screenshot 2"
+              loading="lazy"
+            />
+          </div>
+          <div class="screenshot-card">
+            <img
+              src="https://play-lh.googleusercontent.com/3BD5a7CmzaPPKFjgk3b3Pv9PxZtiLHFjN2raevnDD49nkFvZ99i9fNhMMe730nb2hq7sNdaI_nEU-j-0JdqOdfk=w1052-h592-rw"
+              alt="Todo List Screenshot 3"
+              loading="lazy"
+            />
+          </div>
+          <div class="screenshot-card">
+            <img
+              src="https://play-lh.googleusercontent.com/B2K4xFbeGr98-bKfo2hHjx_gFf1H-m-Tr7b4dfqwUl0qoX4UOEJpuMTlj7Un99SGg1YXldEJpd0OYEELiGkqO7A=w1052-h592-rw"
+              alt="Todo List Screenshot 4"
+              loading="lazy"
+            />
+          </div>
+          <div class="screenshot-card">
+            <img
+              src="https://play-lh.googleusercontent.com/EhdFUbhvAazjs5YWYTWkq8Vc8bClDgOVmCw0bFifEpmWZOO07vu3Vu7EZFoBuzHVIevYhntWt8Wkm5j0wpfuL5c=w1052-h592-rw"
+              alt="Todo List Screenshot 5"
+              loading="lazy"
+            />
+          </div>
+          <div class="screenshot-card">
+            <img
+              src="https://play-lh.googleusercontent.com/4vAZil3UhzKsHN4qy-cqp5PQ2f9anPt0sZM6FEvgEIOG9868KaR0UVVExSdjbtC6XdX1ptWqAbT5mDXBTHlzAAg=w1052-h592-rw"
+              alt="Todo List Screenshot 6"
+              loading="lazy"
+            />
+          </div>
         </div>
+      </div>
 
-        <!-- APP SCREENSHOTS -->
-        <div class="screenshots-section">
-            <h2 class="section-subtitle">App Screenshots</h2>
-            <div class="screenshots-scroll">
-                <div class="screenshot-card">
-                    <img src="https://play-lh.googleusercontent.com/Dqam4Aj3TsJwu9ZmCpj4t_vjuIlij7LDOk5MQe48e-eTammOBAjsob4ZMB3ijBY_QqgEsCHfS9KHWn-4ZT9SOw=w1052-h592-rw" alt="Todo List Screenshot 1" loading="lazy">
-                </div>
-                <div class="screenshot-card">
-                    <img src="https://play-lh.googleusercontent.com/oUi5XGZ8Znta-dDSoqlbz6L9IMTXV_db4cPp0CzZ4wFTxGuHUWfhiXHNMDqREKV4SteZcjNVqPsPFGC1gocwXA=w1052-h592-rw" alt="Todo List Screenshot 2" loading="lazy">
-                </div>
-                <div class="screenshot-card">
-                    <img src="https://play-lh.googleusercontent.com/3BD5a7CmzaPPKFjgk3b3Pv9PxZtiLHFjN2raevnDD49nkFvZ99i9fNhMMe730nb2hq7sNdaI_nEU-j-0JdqOdfk=w1052-h592-rw" alt="Todo List Screenshot 3" loading="lazy">
-                </div>
-                <div class="screenshot-card">
-                    <img src="https://play-lh.googleusercontent.com/B2K4xFbeGr98-bKfo2hHjx_gFf1H-m-Tr7b4dfqwUl0qoX4UOEJpuMTlj7Un99SGg1YXldEJpd0OYEELiGkqO7A=w1052-h592-rw" alt="Todo List Screenshot 4" loading="lazy">
-                </div>
-                <div class="screenshot-card">
-                    <img src="https://play-lh.googleusercontent.com/EhdFUbhvAazjs5YWYTWkq8Vc8bClDgOVmCw0bFifEpmWZOO07vu3Vu7EZFoBuzHVIevYhntWt8Wkm5j0wpfuL5c=w1052-h592-rw" alt="Todo List Screenshot 5" loading="lazy">
-                </div>
-                <div class="screenshot-card">
-                    <img src="https://play-lh.googleusercontent.com/4vAZil3UhzKsHN4qy-cqp5PQ2f9anPt0sZM6FEvgEIOG9868KaR0UVVExSdjbtC6XdX1ptWqAbT5mDXBTHlzAAg=w1052-h592-rw" alt="Todo List Screenshot 6" loading="lazy">
-                </div>
-            </div>
+      <div class="detail-content">
+        <h3>Stay Organized & Boost Productivity</h3>
+        <p>
+          Stay organized and boost your productivity with our powerful and
+          user-friendly To-Do List & Task Reminder app. Whether you're managing
+          daily tasks, planning projects, or setting personal goals, this app
+          helps you stay focused and on track — anytime, anywhere.
+        </p>
+
+        <h3>🔑 Key Features</h3>
+        <p>
+          ✅ Easy Task Management — Quickly add, edit, complete, or delete tasks
+          with a simple tap.<br />
+          ✅ Task Completion History — Review completed tasks and track your
+          productivity over time.<br />
+          ✅ Responsive Layout for Tablets & Phones — Seamless experience on
+          both devices.<br />
+          ✅ Clean, Minimal UI — Distraction-free interface designed for clarity
+          and focus.<br />
+          ✅ Lightweight & Fast — Built with Flutter for speed and smooth
+          performance.
+        </p>
+
+        <h3>🎯 Why Choose This App?</h3>
+        <p>
+          1. Boost your productivity with structured task management<br />
+          2. Keep your life organized with a personal task planner<br />
+          3. Works great for students, professionals, and anyone with goals<br />
+          4. Review your progress through the task history feature
+        </p>
+
+        <p>
+          Whether you're creating a shopping list, planning your week, or
+          managing work projects, this app is your ultimate task organizer and
+          daily planner — all in one.
+        </p>
+
+        <p><strong>Download now and start getting things done!</strong></p>
+
+        <div class="privacy-box">
+          <strong>Privacy Policy:</strong>
+          <a
+            href="https://01nimantha.github.io/Todo-List-Privacy-Policy/"
+            target="_blank"
+            >View full Privacy Policy</a
+          >
         </div>
-
-        <div class="detail-content">
-            <h3>Stay Organized & Boost Productivity</h3>
-            <p>Stay organized and boost your productivity with our powerful and user-friendly To-Do List & Task Reminder app. Whether you're managing daily tasks, planning projects, or setting personal goals, this app helps you stay focused and on track — anytime, anywhere.</p>
-
-            <h3>🔑 Key Features</h3>
-            <p>
-                ✅ Easy Task Management — Quickly add, edit, complete, or delete tasks with a simple tap.<br>
-                ✅ Task Completion History — Review completed tasks and track your productivity over time.<br>
-                ✅ Responsive Layout for Tablets & Phones — Seamless experience on both devices.<br>
-                ✅ Clean, Minimal UI — Distraction-free interface designed for clarity and focus.<br>
-                ✅ Lightweight & Fast — Built with Flutter for speed and smooth performance.
-            </p>
-
-            <h3>🎯 Why Choose This App?</h3>
-            <p>
-                1. Boost your productivity with structured task management<br>
-                2. Keep your life organized with a personal task planner<br>
-                3. Works great for students, professionals, and anyone with goals<br>
-                4. Review your progress through the task history feature
-            </p>
-
-            <p>Whether you're creating a shopping list, planning your week, or managing work projects, this app is your ultimate task organizer and daily planner — all in one.</p>
-
-            <p><strong>Download now and start getting things done!</strong></p>
-
-            <div class="privacy-box">
-                <strong>Privacy Policy:</strong> 
-                <a href="https://01nimantha.github.io/Todo-List-Privacy-Policy/" target="_blank">View full Privacy Policy</a>
-            </div>
-        </div>
+      </div>
     </div>
 
     <footer>
-        <p>&copy; 2024 Madhushan Studios. All rights reserved.</p>
-        <div style="margin-top: 15px;">
-            <a href="index.html#team">Team</a>
-            <a href="index.html#apps">Apps</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
+      <p>&copy; 2024 Madhushan Studios. All rights reserved.</p>
+      <div style="margin-top: 15px">
+        <a href="index.html#team">Team</a>
+        <a href="index.html#apps">Apps</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
     </footer>
-</body>
+  </body>
 </html>

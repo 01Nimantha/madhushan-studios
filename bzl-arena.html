@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BZL Arena: Battle Zone Local - Madhushan Studios</title>
+    <meta name="description" content="Explore BZL Arena: Battle Zone Local, an offline Android combat game with solo battles, local multiplayer, alien survival and customizable heroes." />
+    <link rel="icon" type="image/webp" href="assets/bzl-arena/app-icon.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #1a73e8;
+        --primary-dark: #174ea6;
+        --text-dark: #202124;
+        --text-light: #5f6368;
+        --bg-light: #f8f9fa;
+        --white: #ffffff;
+        --border-color: #e0e0e0;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--bg-light);
+      }
+      a {
+        text-decoration: none;
+        color: var(--primary-color);
+        transition: color 0.3s ease;
+      }
+      a:hover {
+        color: var(--primary-dark);
+      }
+      header {
+        background-color: var(--white);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .nav-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1rem 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--text-dark);
+      }
+      .nav-links a {
+        margin-left: 20px;
+        color: var(--text-light);
+        font-weight: 500;
+      }
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+      .btn {
+        display: inline-block;
+        background-color: var(--primary-color);
+        color: var(--white);
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: background 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        font-size: 1rem;
+      }
+      .btn:hover {
+        background-color: var(--primary-dark);
+        color: var(--white);
+      }
+      .btn-outline {
+        background-color: transparent;
+        border: 2px solid var(--primary-color);
+        color: var(--primary-color);
+      }
+      .btn-outline:hover {
+        background-color: var(--primary-color);
+        color: var(--white);
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 25px;
+        font-weight: 500;
+      }
+      .app-header {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+      }
+      .app-icon-large {
+        width: 100px;
+        height: 100px;
+        border-radius: 22px;
+        object-fit: cover;
+        display: block;
+        flex-shrink: 0;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        border: 1px solid var(--border-color);
+        background-color: #e8f0fe;
+      }
+      .app-title h1 {
+        font-size: 2rem;
+        margin-bottom: 8px;
+      }
+      .app-title p {
+        color: var(--text-light);
+        font-size: 1.05rem;
+      }
+      .action-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 25px 0 35px;
+      }
+
+      /* SCREENSHOTS */
+      .screenshots-section {
+        margin: 30px 0 35px;
+      }
+      .section-subtitle {
+        font-size: 1.35rem;
+        margin-bottom: 16px;
+        color: var(--text-dark);
+        font-weight: 600;
+      }
+      .screenshots-scroll {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        padding: 6px 2px 18px 2px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .screenshots-scroll::-webkit-scrollbar {
+        height: 8px;
+      }
+      .screenshots-scroll::-webkit-scrollbar-track {
+        background: #eef1f5;
+        border-radius: 4px;
+      }
+      .screenshots-scroll::-webkit-scrollbar-thumb {
+        background: #c2c8d0;
+        border-radius: 4px;
+      }
+      .screenshots-scroll::-webkit-scrollbar-thumb:hover {
+        background: #9aa0a6;
+      }
+      .screenshot-card {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--border-color);
+        background: #f8f9fa;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .screenshot-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+      }
+      .screenshot-card {
+        width: min(100%, 720px);
+      }
+      .screenshot-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 20 / 9;
+        object-fit: contain;
+        background: #0b1724;
+      }
+      .screenshot-card figcaption {
+        padding: 12px 16px;
+        color: var(--text-light);
+        font-size: 0.92rem;
+      }
+      .detail-content p {
+        margin-bottom: 12px;
+      }
+      .detail-content ul {
+        padding-left: 24px;
+        margin: 12px 0;
+      }
+      .detail-content li {
+        margin-bottom: 8px;
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .nav-logo-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .nav-container {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .nav-links a {
+        margin-left: 0;
+      }
+      .detail-content a, footer a {
+        overflow-wrap: anywhere;
+      }
+      .detail-content {
+        background: var(--white);
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        border: 1px solid #eee;
+        line-height: 1.75;
+        color: var(--text-light);
+      }
+      .detail-content strong {
+        color: var(--text-dark);
+      }
+      .detail-content h3 {
+        color: var(--text-dark);
+        margin: 28px 0 12px;
+        font-size: 1.25rem;
+      }
+      .detail-content h3:first-child {
+        margin-top: 0;
+      }
+      .privacy-box {
+        margin-top: 30px;
+        padding: 18px;
+        background: #f1f3f4;
+        border-radius: 8px;
+        font-size: 0.95rem;
+      }
+      footer {
+        background-color: #202124;
+        color: #9aa0a6;
+        text-align: center;
+        padding: 40px 20px;
+        font-size: 0.9rem;
+        margin-top: 60px;
+      }
+      footer a {
+        color: #9aa0a6;
+        margin: 0 10px;
+      }
+      footer a:hover {
+        color: var(--white);
+      }
+      @media (max-width: 600px) {
+        .app-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .app-title h1 {
+          font-size: 1.6rem;
+        }
+        .detail-content {
+          padding: 25px 20px;
+        }
+        .screenshot-card {
+          width: 100%;
+        }
+        .logo {
+          font-size: 1.2rem;
+        }
+        .action-buttons .btn {
+          text-align: center;
+          flex: 1 1 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-container">
+        <a href="index.html" class="logo">
+          <img src="assets/Developer_icon.png" alt="" class="nav-logo-icon" />
+          <span>Madhushan Studios</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html#team">Team</a>
+          <a href="index.html#apps">Apps</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <a href="index.html#apps" class="back-link">&larr; Back to Apps</a>
+
+      <div class="app-header">
+        <img src="assets/bzl-arena/app-icon.webp"
+             alt="BZL Arena: Battle Zone Local Icon" class="app-icon-large"
+             width="100" height="100" />
+        <div class="app-title">
+          <h1>BZL Arena: Battle Zone Local</h1>
+          <p>Offline action and nearby multiplayer combat.</p>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <a href="#screenshots" class="btn">Explore Gameplay</a>
+        <a href="https://01nimantha.github.io/bzl-arena-privacy-policy/"
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn-outline">Privacy Policy</a>
+        <a href="terms.html#bzl-arena" class="btn btn-outline">Terms of Service</a>
+      </div>
+
+      <section class="screenshots-section" id="screenshots" aria-labelledby="screenshots-heading">
+        <h2 class="section-subtitle" id="screenshots-heading">Game Screenshots</h2>
+        <div class="screenshots-scroll" tabindex="0" aria-label="Game screenshot gallery">
+          <figure class="screenshot-card">
+            <img src="assets/bzl-arena/gameplay.webp" alt="Alien survival gameplay"
+                 width="1600" height="720" loading="lazy" />
+            <figcaption>Alien survival gameplay</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="assets/bzl-arena/main-menu.webp" alt="Game modes and main menu"
+                 width="1600" height="720" loading="lazy" />
+            <figcaption>Game modes and main menu</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="assets/bzl-arena/team-battles.webp" alt="Local team battles"
+                 width="1600" height="720" loading="lazy" />
+            <figcaption>Local team battles</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="assets/bzl-arena/battlefields.webp" alt="Battlefield selection"
+                 width="1600" height="720" loading="lazy" />
+            <figcaption>Battlefield selection</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="assets/bzl-arena/hero-customization.webp" alt="Hero customization"
+                 width="1600" height="720" loading="lazy" />
+            <figcaption>Hero customization</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="assets/bzl-arena/avatar-inventory.webp" alt="Hero inventory"
+                 width="1600" height="720" loading="lazy" />
+            <figcaption>Hero inventory</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="assets/bzl-arena/guns.webp" alt="Gun marketplace"
+                 width="1600" height="720" loading="lazy" />
+            <figcaption>Gun marketplace</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="assets/bzl-arena/bombs.webp" alt="Bomb marketplace"
+                 width="1600" height="720" loading="lazy" />
+            <figcaption>Bomb marketplace</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="assets/bzl-arena/bots.webp" alt="AI bot inventory"
+                 width="1600" height="720" loading="lazy" />
+            <figcaption>AI bot inventory</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="detail-content" aria-labelledby="game-about">
+        <h3 id="game-about">Battle alone or with friends</h3>
+        <p>
+          BZL Arena combines fast-paced side-scrolling combat, alien survival
+          and local multiplayer. Choose a hero, pick a battlefield, build your
+          arsenal and compete in action-packed matches without online matchmaking.
+        </p>
+
+        <h3>Four Game Modes</h3>
+        <ul>
+          <li><strong>Play Alone:</strong> Face alien enemies and try to beat your high score.</li>
+          <li><strong>Play With Friends:</strong> Compete with 2–6 nearby players.</li>
+          <li><strong>Friends Survival:</strong> Work together in cooperative battles with 2–6 players.</li>
+          <li><strong>Team vs Team:</strong> Join local team deathmatches with 2–16 players across up to four teams.</li>
+        </ul>
+
+        <h3>Game Features</h3>
+        <ul>
+          <li>10 battlefields, each with its own theme and layout.</li>
+          <li>12 customizable heroes and up to 16 AI bot slots.</li>
+          <li>17 guns and 20 bombs to discover and unlock.</li>
+          <li>Adjustable controls and sound settings.</li>
+          <li>Save or share match-result screenshots.</li>
+          <li>Local multiplayer through compatible nearby-device connections.</li>
+        </ul>
+
+        <h3>Free and Premium Access</h3>
+        <p>
+          Play with available free content or unlock eligible items through
+          optional rewarded advertisements. Some temporary unlocks last
+          24 hours. Monthly, Yearly and Lifetime Premium plans provide
+          additional included content through Google Play Billing.
+          See the Game for availability, plan details, prices and reward
+          requirements.
+        </p>
+        <p>
+          Core gameplay is designed for offline play. Nearby multiplayer
+          requires compatible connections and device permissions. Ads and
+          purchase verification may require internet access.
+        </p>
+
+        <h3>Privacy and Support</h3>
+        <p>
+          No separate in-game account is required. For information about
+          nearby connectivity, advertising, purchases, permissions and
+          user data, review the Privacy Policy and Terms of Service.
+        </p>
+        <div class="privacy-box">
+          <p><strong>Privacy Policy:</strong>
+            <a href="https://01nimantha.github.io/bzl-arena-privacy-policy/"
+               target="_blank" rel="noopener noreferrer">View full Privacy Policy</a></p>
+          <p><strong>Terms of Service:</strong>
+            <a href="terms.html#bzl-arena">View BZL Arena Terms of Service</a></p>
+          <p><strong>Contact:</strong>
+            <a href="mailto:01nimantha@gmail.com">01nimantha@gmail.com</a>
+            or <a href="mailto:01ruwantha@gmail.com">01ruwantha@gmail.com</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Madhushan Studios. All rights reserved.</p>
+      <div>
+        <a href="index.html#team">Team</a>
+        <a href="index.html#apps">Apps</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="terms.html#bzl-arena">Terms of Service</a>
+      </div>
+    </footer>
+  </body>
+</html>
